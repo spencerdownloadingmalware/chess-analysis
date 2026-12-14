@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="background-grid"></div>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span class="logo-piece">♟</span>
+        <span class="logo-text">Chess Analysis</span>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <a class="nav-item active" id="homeNav" href="#home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+
+    <button class="nav-item" id="analysisNav" onclick="showAnalysis()">
+        <span class="nav-icon">♟</span>
+        <span>Analysis</span>
+    </button>
+
+    <a class="nav-item" id="featuresNav" href="#features">
+        <span class="nav-icon">♞</span>
+        <span>Features</span>
+    </a>
+
+    <button class="nav-item" id="myGamesNav" onclick="showMyGames()">
+        <span class="nav-icon">▤</span>
+        <span>My Games</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-divider"></div>
+        <div class="nav-label">MORE</div>
+
+        <a class="nav-item" id="aboutNav" href="#about">
+            <span class="nav-icon">ⓘ</span>
+            <span>About Us</span>
+        </a>
+
+        <button class="nav-item" id="settingsButton" onclick="openSettings()">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+        </button>
+
+        <a class="nav-item" href="#" onclick="comingSoon(); return false;">
+            <span class="nav-icon">?</span>
+            <span>Help & Support</span>
+        </a>
+
+        <div class="sidebar-footer">
+            Built for chess players.<br>
+            Version 1.0.0
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <button class="login-btn" onclick="comingSoon()">Log In</button>
+        <button class="signup-btn" onclick="comingSoon()">Sign Up</button>
+    </header>
+
+    <div class="home-page" id="homePage">
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-small">BUILT FOR CHESS PLAYERS</div>
+
+            <h1>
+                Every Move.<br>
+                Every Detail.<br>
+                <span>Every Advantage.</span>
+            </h1>
+
+            <p class="hero-description">
+                Take your chess to the next level. Analyze your
+                games, discover missed opportunities, and
+                understand the moves that make the difference.
+                All completely free.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="showAnalysis()">
+                    Start Analyzing <span>→</span>
+                </button>
+
+                <button class="secondary-btn" onclick="scrollToSection('features')">
+                    Explore Features
+                </button>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                Free chess analysis. No subscriptions.
+            </div>
+        </div>
+
+        <div class="board-card">
+
+            <div class="board-wrap">
+
+                <div class="coordinates rank-coordinates">
+                    <span>8</span><span>7</span><span>6</span><span>5</span>
+                    <span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+
+                <div class="chessboard" id="board"></div>
+
+                <div class="coordinates file-coordinates">
+                    <span>a</span><span>b</span><span>c</span><span>d</span>
+                    <span>e</span><span>f</span><span>g</span><span>h</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="stats reveal">
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Free to use</p>
+        </div>
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Access your analysis</p>
+        </div>
+        <div class="stat">
+            <h2>∞</h2>
+            <p>Room to improve</p>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+
+        <div class="section-top reveal">
+            <div>
+                <div class="section-label">WHAT YOU GET</div>
+                <h2 class="section-title">Everything in one place.</h2>
+            </div>
+            <p class="section-description">
+                The tools you need to understand your games
+                and become a stronger chess player.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card reveal">
+                <div class="feature-number">01 / ANALYSIS</div>
+                <div class="feature-icon">♟</div>
+                <h3>Game Analysis</h3>
+                <p>Review your games move by move and understand what happened throughout the match.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-number">02 / ENGINE</div>
+                <div class="feature-icon">⌁</div>
+                <h3>Best Moves</h3>
+                <p>Explore stronger moves, evaluate positions, and discover alternative variations.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-number">03 / IMPROVEMENT</div>
+                <div class="feature-icon">⌕</div>
+                <h3>Find Mistakes</h3>
+                <p>Identify inaccuracies, mistakes, and missed opportunities in your games.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+
+        <div class="section-top reveal">
+            <div>
+                <div class="section-label">SIMPLE PROCESS</div>
+                <h2 class="section-title">How it works.</h2>
+            </div>
+            <p class="section-description">
+                Getting started with chess analysis should be simple.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step reveal">
+                <div class="step-number">STEP 01</div>
+                <h3>Import Your Game</h3>
+                <p>Upload a PGN file or enter a chess game you want to review.</p>
+            </div>
+
+            <div class="step reveal">
+                <div class="step-number">STEP 02</div>
+                <h3>Analyze Your Moves</h3>
+                <p>Review positions, discover stronger moves, and find mistakes.</p>
+            </div>
+
+            <div class="step reveal">
+                <div class="step-number">STEP 03</div>
+                <h3>Improve Your Chess</h3>
+                <p>Learn from your games and use what you've discovered next time.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta reveal">
+        <div>
+            <h2>Ready to improve your game?</h2>
+            <p>Start exploring your chess positions and discover what you can improve.</p>
+        </div>
+        <button class="primary-btn" onclick="showAnalysis()">Start Analyzing →</button>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-label">WHO WE ARE</div>
+        <div class="about-content">
+            <h2>About Us</h2>
+            <p>
+                Welcome! This platform is being built to make chess analysis
+                accessible to everyone. Our goal is to help players understand
+                their games, learn from their mistakes, and improve their chess
+                skills without expensive subscriptions. More information about
+                the project will be added here.
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>© 2026 All rights reserved.</span>
+        <span>Made for chess players.</span>
+    </footer>
+    </div>
+
+<!-- ANALYSIS PAGE -->
+<section class="analysis-page" id="analysisPage">
+
+    <div class="page-heading">
+        <div class="section-label">CHESS ENGINE</div>
+        <h1>Game Analysis</h1>
+        <p>Explore every move, discover mistakes and find the strongest continuations.</p>
+    </div>
+
+    <div class="analysis-layout">
+
+        <div class="analysis-panel">
+            <div style="display:flex;justify-content:space-between;gap:10px">
+                <h2 class="analysis-heading">Board</h2>
+                <span id="analysisTurn" style="font-size:11px;color:var(--muted)">White to move</span>
+            </div>
+
+            <div class="analysis-player-label analysis-player-black" id="blackPlayerLabel">
+                <span class="player-color-dot black-dot"></span>
+                <span class="player-side">BLACK</span>
+                <strong id="blackPlayerName">Black</strong>
+                <span class="player-rating" id="blackPlayerRating"></span>
+            </div>
+
+            <div class="analysis-evaluation">
+                <span>POSITION EVALUATION</span>
+                <strong id="analysisEval">0.0</strong>
+            </div>
+
+            <div class="board-row">
+                <div class="eval-bar" id="evalBar">
+                    <span id="evalTop"></span>
+                    <div class="eval-fill" id="evalFill"></div>
+                    <span id="evalBot"></span>
+                </div>
+
+                <div class="analysis-board">
+                    <div class="analysis-chessboard" id="analysisBoard"></div>
+                    <svg class="analysis-arrow" id="analysisArrows"
+                        viewBox="0 0 800 800" preserveAspectRatio="none">
+                        <defs>
+                            <marker id="analysisArrowHead"
+                                markerWidth="5" markerHeight="5"
+                                refX="4" refY="2.5" orient="auto">
+                                <polygon points="0 0, 5 2.5, 0 5"
+                                    fill="#35d47a"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="analysis-controls">
+                <button id="firstMove" title="First move">|◀</button>
+                <button id="previousMove" title="Previous move">←</button>
+                <button id="nextMove" title="Next move">→</button>
+                <button id="lastMove" title="Last move">▶|</button>
+            </div>
+
+            <div class="analysis-player-label analysis-player-white" id="whitePlayerLabel">
+                <span class="player-color-dot white-dot"></span>
+                <span class="player-side">WHITE</span>
+                <strong id="whitePlayerName">White</strong>
+                <span class="player-rating" id="whitePlayerRating"></span>
+            </div>
+
+            <div class="analysis-test-tools">
+                <span id="analysisInteractionStatus">Free board — select a piece to test moves.</span>
+                <button id="returnToGame" type="button" hidden>Return to game</button>
+            </div>
+            <div class="analysis-promotion" id="analysisPromotion" hidden>
+                <span>Promote to:</span>
+                <button type="button" data-promotion="q">Queen</button>
+                <button type="button" data-promotion="r">Rook</button>
+                <button type="button" data-promotion="b">Bishop</button>
+                <button type="button" data-promotion="n">Knight</button>
+                <button type="button" id="cancelPromotion">Cancel</button>
+            </div>
+
+            <div class="analysis-position" id="analysisPosition">
+                Starting position · Move 0
+            </div>
+        </div>
+
+        <div style="display:grid;gap:15px">
+
+            <div class="analysis-panel">
+                <h2 class="analysis-heading">Move Analysis</h2>
+
+                <div id="currentMoveInfo"
+                    style="font-size:12px;color:var(--muted);line-height:1.9">
+                    Import a game to see move classifications.
+                </div>
+
+                <div id="accuracyBox"></div>
+                <div class="class-table" id="classTable"></div>
+            </div>
+
+            <div class="analysis-panel">
+                <h2 class="analysis-heading">Move List</h2>
+                <div class="analysis-moves" id="analysisMoveList">
+                    <span style="color:var(--muted);font-size:11px">
+                        No moves loaded.
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="analysis-panel" style="margin-bottom:20px">
+        <h2 class="analysis-heading">Import a game</h2>
+        <textarea class="analysis-import" id="analysisPgn"
+            placeholder="Paste your PGN here..."></textarea>
+        <button class="analysis-action" id="analyzeButton">
+            Analyze Game →
+        </button>
+        <div class="analysis-status" id="analysisStatus">
+            Paste a PGN to get started.
+        </div>
+    </div>
+
+</section>
+
+    <section class="my-games-page" id="myGamesPage">
+        <div class="page-heading">
+            <div class="section-label">YOUR CHESS LIBRARY</div>
+            <h1>My Games</h1>
+            <p>Import your public Chess.com games and browse your recent matches.</p>
+        </div>
+
+        <div class="import-panel">
+            <h2>Import from Chess.com</h2>
+            <p>Enter a Chess.com username to find its public game archive. No password or account connection is needed.</p>
+            <form class="import-form" id="chessImportForm">
+                <input class="username-input" id="chessUsername" type="text" placeholder="Enter Chess.com username" autocomplete="off" maxlength="25" required>
+                <button class="import-button" id="importButton" type="submit">Find Games →</button>
+            </form>
+            <div class="import-help">Only publicly available games can be imported. The newest games are loaded first.</div>
+            <div class="import-status" id="importStatus" role="status"></div>
+        </div>
+
+        <div class="games-toolbar">
+            <h2 id="gamesHeading">Recent Games</h2>
+            <span class="games-count" id="gamesCount">No games imported</span>
+        </div>
+        <div class="games-list" id="gamesList">
+            <div class="empty-games">♟<br>Enter a Chess.com username above to import games.</div>
+        </div>
+        <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+            <button class="load-more" id="loadMoreButton" type="button">Load Older Games</button>
+        </div>
+    </section>
+
+</main>
+
+<div class="game-detail-overlay" id="gameDetailOverlay" onclick="closeGameDetailFromOverlay(event)">
+    <div class="game-detail">
+        <div class="game-detail-top">
+            <div><h2 id="detailTitle">Game details</h2><p id="detailSubtitle"></p></div>
+            <button class="close-btn" onclick="closeGameDetail()">×</button>
+        </div>
+        <p>Game PGN</p>
+        <textarea class="pgn-box" id="gamePgn" readonly></textarea>
+        <div class="game-detail-actions">
+            <button type="button" id="copyPgnButton" onclick="copyGamePgn()">Copy PGN</button>
+            <button type="button" onclick="analyzeFromDetail()">Analyze Game →</button>
+            <a id="chessGameLink" href="#" target="_blank" rel="noopener">Open on Chess.com ↗</a>
+        </div>
+    </div>
+</div>
+
+<!-- SETTINGS WINDOW -->
+
+<div class="modal-overlay" id="settingsOverlay" onclick="overlayClick(event)">
+
+    <div class="settings-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Settings</h2>
+                <p>Customize your chess experience.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeSettings()">×</button>
+        </div>
+
+        <div class="settings-section">
+
+            <h3>Appearance</h3>
+            <p>Customize the main accent color of the website.</p>
+
+            <div class="color-grid" id="colorGrid">
+
+                <button class="color-option" data-color="#f39a42">
+                    <span class="color-dot" style="background:#f39a42"></span>
+                    Orange
+                    <span class="selected-check">✓</span>
+                </button>
+
+                <button class="color-option" data-color="#80b64c">
+                    <span class="color-dot" style="background:#80b64c"></span>
+                    Green
+                    <span class="selected-check">✓</span>
+                </button>
+
+                <button class="color-option" data-color="#5599ef">
+                    <span class="color-dot" style="background:#5599ef"></span>
+                    Blue
+                    <span class="selected-check">✓</span>
+                </button>
+
+                <button class="color-option" data-color="#a47aff">
+                    <span class="color-dot" style="background:#a47aff"></span>
+                    Purple
+                    <span class="selected-check">✓</span>
+                </button>
+
+                <button class="color-option" data-color="#ed6262">
+                    <span class="color-dot" style="background:#ed6262"></span>
+                    Red
+                    <span class="selected-check">✓</span>
+                </button>
+
+                <button class="color-option" data-color="#ed78b5">
+                    <span class="color-dot" style="background:#ed78b5"></span>
+                    Pink
+                    <span class="selected-check">✓</span>
+                </button>
+
+            </div>
+
+            <div class="custom-color-row">
+                <div>
+                    <strong>Custom Color</strong>
+                    <span>Choose any color you want.</span>
+                </div>
+
+                <input
+                    type="color"
+                    class="color-picker"
+                    id="customColor"
+                    value="#f39a42"
+                    aria-label="Choose custom accent color"
+                >
+            </div>
+
+        </div>
+
+        <div class="settings-bottom">
+            <span class="saved-status" id="savedStatus">Changes saved automatically</span>
+            <button class="reset-btn" onclick="resetColor()">Reset Default</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
